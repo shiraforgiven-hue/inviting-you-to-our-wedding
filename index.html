@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charlie & Shiralyn's Wedding Invitation</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #013220; /* Deep emerald fallback */
+            
+            /* --- REALISTIC ARCH LAYER CODE --- */
+            background-image: url('wa1.png'); 
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* Keeps the arch steady while text scrolls */
+            
+            color: #d4af37;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        /* Frosted overlay card panel to make text pop over the realistic graphics */
+        .invitation-container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            background: rgba(1, 40, 26, 0.82); 
+            border: 2px solid #d4af37;
+            border-radius: 16px;
+            padding: 50px 35px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px); /* Blurs the background softly behind the card */
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: #f3e5ab;
+            margin-bottom: 5px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            font-style: italic;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            color: #f3e5ab;
+        }
+
+        .message-body {
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: #f5ebd6;
+            margin-bottom: 35px;
+            line-height: 1.8;
+        }
+
+        .main-date {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #f3e5ab;
+            text-transform: uppercase;
+            border-top: 1px solid rgba(212, 175, 55, 0.4);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 8px 0;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .save-the-date {
+            font-size: 0.95rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            color: #f3e5ab;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 8px;
+        }
+
+        .info-section {
+            text-align: left;
+            margin-bottom: 35px;
+        }
+
+        .info-paragraph {
+            font-size: 0.95rem;
+            color: #f5ebd6;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        .info-paragraph strong {
+            color: #f3e5ab;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .rsvp-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #f3e5ab;
+        }
+
+        .contact-row {
+            font-size: 0.95rem;
+            margin: 4px 0;
+            color: #f5ebd6;
+        }
+
+        .contact-row span {
+            color: #f3e5ab;
+            font-weight: 500;
+        }
+
+        .rsvp-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #013220;
+            text-decoration: none;
+            padding: 14px 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .rsvp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .audio-container {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #d4af37;
+            color: #013220;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #hidden-player {
+            position: absolute;
+            width: 0;
+            height: 0;
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <iframe id="hidden-player" src="https://www.youtube.com/embed/QgaTQ5-XfMM?enablejsapi=1&controls=0&rel=0" allow="autoplay"></iframe>
+
+    <button class="audio-container" id="playButton" onclick="toggleMusicPlayback()">
+        🎵 Play Music
+    </button>
+
+    <div class="invitation-container">
+        <h1>Charlie David </h1>
+        <h1>and </h1>
+        <h1>Shiralyn</h1>
+        <br><br>
+        <div class="subtitle">Two hearts, one journey.</div>
+        
+        <p class="message-body">
+            By the grace of God and with the blessing of our families, 
+            we invite you to witness and celebrate the beginning of our forever. 
+            Please join us as we exchange our vows and celebrate our wedding day.
+        </p>
+        
+        <div class="main-date">December 29, 2026</div>
+        <div class="save-the-date">Save The Date</div>
+        <h2>Everything You Need To Know</h2>
+        
+        <div class="info-section">
+            <div class="info-paragraph">
+                <strong>When</strong> We've reserved December 29, 2026, for our special day—please save the date!
+            </div>
+            <br>
+            <div class="info-paragraph">
+                <strong>Where</strong> Sholem Mactan, Mactan proper, Going to Punta Engano road. before Mactan Shrine.
+            </div>
+            <br>
+            <div class="info-paragraph">
+                <strong>Wear</strong> We would love for everyone to join us in formal attire. Ladies, please wear any shade of dark green, and gentlemen, please wear beige.
+            </div>
+        </div>
+        <br><br>
+        <div class="rsvp-title">RSVP with us before our Big Day!</div>
+        <div class="contact-row">Phone: <span>0960 200 5445</span></div>
+        <div class="contact-row">Email: <span>mipsalmist17@gmail.com</span></div>
+
+        <a href="https://forms.gle/EMwcPpa6wHhTgJmg9" target="_blank" class="rsvp-btn">RSVP</a>
+    </div>
+
+    <script>
+        var playerEngine;
+        var isMediaPlaying = false;
+        
+        function onYouTubeIframeAPIReady() {
+            playerEngine = new YT.Player('hidden-player');
+        }
+
+        var apiScript = document.createElement('script');
+        apiScript.src = "https://www.youtube.com/iframe_api";
+        var firstScript = document.getElementsByTagName('script')[0];
+        firstScript.parentNode.insertBefore(apiScript, firstScript);
+
+        function toggleMusicPlayback() {
+            var widgetBtn = document.getElementById('playButton');
+            if (!isMediaPlaying) {
+                playerEngine.playVideo();
+                widgetBtn.innerHTML = "⏸ Pause Music";
+                isMediaPlaying = true;
+            } else {
+                playerEngine.pauseVideo();
+                widgetBtn.innerHTML = "🎵 Play Music";
+                isMediaPlaying = false;
+            }
+        }
+    </script>
+</body>
+</html>
